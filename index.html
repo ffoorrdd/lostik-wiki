@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lostik Minecraft</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 64" class="wordmark-logo" aria-label="lostik">
+          <path d="M6 20V6H226V20M6 48V58H226V48" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+          <g fill="currentColor" stroke="currentColor" stroke-width="1" shape-rendering="crispEdges">
+            <path d="M16 15h12v3h-12zM25 18h3v3h-3zM25 21h3v3h-3zM25 24h3v3h-3zM25 27h3v3h-3zM25 30h3v3h-3zM25 33h3v3h-3zM25 36h3v3h-3zM25 39h3v3h-3zM25 42h3v3h-3zM16 45h24v3h-24z"></path>
+            <path d="M52 27h12v3h-12zM49 30h3v3h-3zM64 30h3v3h-3zM49 33h3v3h-3zM64 33h3v3h-3zM49 36h3v3h-3zM64 36h3v3h-3zM49 39h3v3h-3zM64 39h3v3h-3zM49 42h3v3h-3zM64 42h3v3h-3zM52 45h12v3h-12z"></path>
+            <path d="M82 27h15v3h-15zM79 30h3v3h-3zM79 33h3v3h-3zM82 36h12v3h-12zM94 39h3v3h-3zM94 42h3v3h-3zM79 45h15v3h-15z"></path>
+            <path d="M115 21h3v3h-3zM115 24h3v3h-3zM109 27h18v3h-18zM115 30h3v3h-3zM115 33h3v3h-3zM115 36h3v3h-3zM115 39h3v3h-3zM115 42h3v3h-3zM124 42h3v3h-3zM118 45h6v3h-6z"></path>
+            <path d="M145 15h3v3h-3zM142 27h6v3h-6zM145 30h3v3h-3zM145 33h3v3h-3zM145 36h3v3h-3zM145 39h3v3h-3zM145 42h3v3h-3zM139 45h18v3h-18z"></path>
+            <path d="M169 15h6v3h-6zM172 18h3v3h-3zM172 21h3v3h-3zM172 24h3v3h-3zM172 27h3v3h-3zM181 27h6v3h-6zM172 30h3v3h-3zM178 30h3v3h-3zM172 33h6v3h-6zM172 36h6v3h-6zM172 39h3v3h-3zM178 39h3v3h-3zM172 42h3v3h-3zM181 42h3v3h-3zM169 45h6v3h-6zM181 45h6v3h-6z"></path>
+          </g>
+          <path class="wordmark-star" d="M207 15h3v3h-3zM201 18h3v3h-3zM207 18h3v3h-3zM213 18h3v3h-3zM204 21h9v3h-9zM201 24h3v3h-3zM207 24h3v3h-3zM213 24h3v3h-3zM207 27h3v3h-3z" shape-rendering="crispEdges"></path>
+        </svg>
+        <span class="brand-mc">Minecraft</span>
+      </div>
+
+      <div class="mast-actions">
+        <div class="ip-pill">
+          <code id="server-ip-text">d2.anonix.cloud:25577</code>
+          <button class="btn" id="copy-ip-btn" type="button">Копировать</button>
+        </div>
+        <button class="btn btn-ghost" id="theme-toggle" type="button">Тёмная тема</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="sidebar">
+      <div class="box-head">Навигация</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-tab="rules" type="button">
+            <span>Правила сервера</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="recommendations" type="button">
+            <span>Рекомендации</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="features" type="button">
+            <span>Фишки сервера</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="commands" type="button">
+            <span>Команды</span>
+          </button>
+        </li>
+      </ul>
+      <div class="side-note">
+        Вход на сервер доступен только после привязки активированного аккаунта <strong>lostik.net</strong> через <code>/reg</code> и <code>/login</code>.
+      </div>
+    </aside>
+
+    <section class="main-box">
+      <div class="box-head">
+        <span>Информация о сервере</span>
+        <span>v1.0</span>
+      </div>
+
+      <!-- TAB 1: RULES -->
+      <div class="panel active" id="tab-rules">
+        <div class="intro-banner">
+          <h1>Правила сервера Lostik</h1>
+          <p>Подключаясь к серверу и подтверждая свой профиль, вы автоматически соглашаетесь со всеми правилами ниже. Ориентир — честная игра, уважение и уютная атмосфера сообщества lostik.net.</p>
+        </div>
+
+        <div class="search-row">
+          <input class="search-input" id="rule-search" type="search" placeholder="Поиск по правилам (например: суд, читы, рубли, аккаунт, гриф)...">
+        </div>
+
+        <!-- Section 1 -->
+        <div class="section-block">
+          <h2 class="section-title">Раздел I. Общение и этика</h2>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">1.1</span>
+              <span class="rule-name">Уважение к игрокам и этические нормы</span>
+            </div>
+            <p class="rule-desc">Запрещены оскорбления, травля, угрозы в реальной жизни, дискриминация и грубое нарушение базовых морально-этических норм.</p>
+            <ul class="rule-examples">
+              <li><strong>Распространяется на:</strong> общий и локальный чат, таблички, книги, названия предметов/питомцев и голосовой чат.</li>
+              <li><strong>Пример нарушения:</strong> систематический буллинг игрока, оскорбления семьи, унижения за стиль игры или постройки.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">1.2</span>
+              <span class="rule-name">Спам, флуд и провокации</span>
+            </div>
+            <p class="rule-desc">Запрещён массовый флуд, злоупотребление КАПСОМ, бессмысленный спам символами и целенаправленный развод конфликтов в чате.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> отправка 5+ однотипных сообщений подряд, засорение чата рекламой магазина каждые 10 секунд.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">1.3</span>
+              <span class="rule-name">Запрещённый контент</span>
+            </div>
+            <p class="rule-desc">Запрещены политические провокации, разжигание ненависти, 18+ / шок-контент, а также публикация фишинговых и вредоносных ссылок.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> постройка непристойных пиксель-артов на публичной территории, ссылки на фейковые сайты или вредоносные архивы.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">1.4</span>
+              <span class="rule-name">Реклама сторонних ресурсов</span>
+            </div>
+            <p class="rule-desc">Запрещена реклама других Minecraft-серверов, сторонних коммерческих проектов и несогласованных площадок.</p>
+            <ul class="rule-examples">
+              <li><strong>Исключение:</strong> разрешено делиться ссылками на ваши посты и профили внутри <code>lostik.net</code>.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="section-block">
+          <h2 class="section-title">Раздел II. Честная игра и аккаунты</h2>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">2.1</span>
+              <span class="rule-name">Читы и запрещённые модификации</span>
+            </div>
+            <p class="rule-desc">Строго запрещено использование любых чит-клиентов, чит-паков и модификаций, дающих нечестное преимущество. На сервере работает античит.</p>
+            <ul class="rule-examples">
+              <li><strong>Запрещено:</strong> KillAura, Reach, Fly, X-Ray (включая ресурспаки X-Ray), Baritone/боты, авто-кликеры, макросы на добычу/ПвП, Freecam для разведки баз, радар игроков и пещер.</li>
+              <li><strong>Разрешено:</strong> оптимизация (Sodium, Lithium), шейдеры, голосовой чат и визуальные моды из вкладки «Рекомендации».</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">2.2</span>
+              <span class="rule-name">Багоюз и дюп</span>
+            </div>
+            <p class="rule-desc">Запрещено намеренно использовать ошибки игры, механик сервера или плагинов для получения выгоды, клонирования предметов или проникновения в закрытые зоны.</p>
+            <ul class="rule-examples">
+              <li><strong>Обязанность игрока:</strong> если вы случайно обнаружили дюп или критический баг — сообщите администрации и не распространяйте способ.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">2.3</span>
+              <span class="rule-name">Лаг-машины и нагрузка на сервер</span>
+            </div>
+            <p class="rule-desc">Запрещено строить механизмы, фермы и конструкции, созданные с целью снизить TPS или вызвать падение сервера.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> зацикленные редстоун-схемы с сотнями поршней/раздатчиков, скопление сотен мобов или вагонеток в одном чанке.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">2.4</span>
+              <span class="rule-name">Передача аккаунта другим лицам</span>
+            </div>
+            <p class="rule-desc">Один игрок — один привязанный профиль. Передавать доступ к своему аккаунту третьим лицам запрещено; владелец несёт полную ответственность за любые действия с его аккаунта.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример:</strong> «я дал поиграть другу, а он загриферил» — наказание получает именно аккаунт и его владелец.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">2.5</span>
+              <span class="rule-name">Злоупотребление доступом к чужому аккаунту</span>
+            </div>
+            <p class="rule-desc">Категорически запрещено пользоваться доступом к чужому аккаунту в личных целях или для обхода ограничений.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример 1 (кража):</strong> зайти на чужой аккаунт и вынести ресурсы, переписать приват или разрушить постройки.</li>
+              <li><strong>Пример 2 («подмена»):</strong> заходить за другого игрока, чтобы добывать ему ресурсы, фармить или развивать базу, пока настоящий владелец не может играть.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">2.6</span>
+              <span class="rule-name">Обход наказаний и твинк-аккаунты</span>
+            </div>
+            <p class="rule-desc">Запрещено использовать вторые аккаунты (твинки) для обхода бана, мута, лимитов или решений суда.</p>
+            <ul class="rule-examples">
+              <li><strong>Последствие:</strong> блокировка твинка и увеличение срока наказания на основном аккаунте.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="section-block">
+          <h2 class="section-title">Раздел III. Игровой мир, приваты и гриферство</h2>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">3.1</span>
+              <span class="rule-name">Запрет гриферства</span>
+            </div>
+            <p class="rule-desc">Запрещено разрушать, взрывать, сжигать, заливать водой/лавой или уродовать чужие постройки и прилегающую территорию без явного согласия владельца (как на приватных серверах формата CityWorld).</p>
+            <ul class="rule-examples">
+              <li><strong>Важно:</strong> правило действует даже в том случае, если игрок ещё не успел оформить приват или забыл закрыть отдельный участок.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">3.2</span>
+              <span class="rule-name">Кражи и обман при сделках (скам)</span>
+            </div>
+            <p class="rule-desc">Запрещено воровать предметы из чужих сундуков/бочек/рамок, убивать чужих прирученных питомцев и жителей, а также обманывать при обмене.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> получить оплату за ресурс или постройку и не выполнить свою часть сделки.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">3.3</span>
+              <span class="rule-name">Уважение к чужим границам</span>
+            </div>
+            <p class="rule-desc">Запрещено селиться вплотную к чужой территории без договорённости с соседом, а также возводить «пакостные» постройки вокруг чужого привата.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> обнести чужой дом стеной, поставить перед входом столбы или заприватить кусок земли впритык, чтобы заблокировать расширение соседа.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">3.4</span>
+              <span class="rule-name">Порча ландшафта</span>
+            </div>
+            <p class="rule-desc">Старайтесь сохранять мир аккуратным: не оставляйте в воздухе висящие верхушки деревьев, случайные столбы из земли/булыжника и глубокие ямы на тропах и у спавна.</p>
+            <ul class="rule-examples">
+              <li><strong>Совет:</strong> срубайте деревья полностью и заделывайте случайные кратеры от криперов на общих дорогах.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">3.5</span>
+              <span class="rule-name">Ловушки и беспричинный PvP-террор</span>
+            </div>
+            <p class="rule-desc">Запрещены скрытые ловушки с целью убийства пришедших по телепорту или проходящих мимо игроков, а также целенаправленное преследование новичков.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> позвать игрока под предлогом торговли и сбросить в яму с лавой.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="section-block">
+          <h2 class="section-title">Раздел IV. Экономика и реальные деньги (RMT)</h2>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">4.1</span>
+              <span class="rule-name">Полный запрет RMT и P2P за реальные деньги</span>
+            </div>
+            <p class="rule-desc">Строго запрещено покупать, продавать или обменивать любые игровые предметы, ресурсы, валюту, приваты и услуги за реальные деньги (рубли, переводы на карту, криптовалюту и т.д.) между игроками.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> «скинь 100 рублей на карту, а я тебе элитры / незерит / приват».</li>
+              <li><strong>Наказание:</strong> перманентная блокировка обеих сторон сделки с конфискацией имущества.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">4.2</span>
+              <span class="rule-name">Честная внутриигровая экономика</span>
+            </div>
+            <p class="rule-desc">Вся торговля между игроками ведётся исключительно за внутриигровую валюту или честный бартер. Искусственные махинации с рынком и отмывание дюпанных вещей запрещены.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> скупка и перепродажа заведомо краденых/дюпанных ресурсов.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="section-block">
+          <h2 class="section-title">Раздел V. Споры, Суд и Администрация</h2>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">5.1</span>
+              <span class="rule-name">Разрешение конфликтов через Суд</span>
+            </div>
+            <p class="rule-desc">Не устраивайте самосуд и бесконечные перепалки в чате с доказыванием своей правоты. Любой спор между игроками (ущерб, сделка, границы) решается через игровой <strong>Суд</strong>.</p>
+            <ul class="rule-examples">
+              <li><strong>Как это работает:</strong> стороны подают иск и доказательства, а сообщество может поддержать своего кандидата/сторону в рамках судебной процедуры.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">5.2</span>
+              <span class="rule-name">Исполнение решений и честные показания</span>
+            </div>
+            <p class="rule-desc">Решения суда и требования администрации обязательны к исполнению. Попытка подделать скриншоты/логи или дать заведомо ложные показания наказывается строже исходного нарушения.</p>
+            <ul class="rule-examples">
+              <li><strong>Пример нарушения:</strong> отказ выплатить назначенную судом компенсацию или попытка подставить другого игрока фейковыми доказательствами.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-head">
+              <span class="rule-num">5.3</span>
+              <span class="rule-name">Ответственность и согласие с правилами</span>
+            </div>
+            <p class="rule-desc">Незнание правил не освобождает от ответственности. Заходя на сервер и подтверждая аккаунт, вы принимаете правила в текущей редакции.</p>
+            <ul class="rule-examples">
+              <li><strong>Примечание:</strong> администрация оставляет за собой право уточнять спорные моменты и обновлять правила по мере развития сервера.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="alert-warn">
+          <strong>Важно:</strong> если вы заметили нарушение, не мстите в ответ (самосуд тоже считается нарушением). Сделайте скриншоты/координаты и обратитесь в <strong>Суд</strong> или к администрации.
+        </div>
+      </div>
+
+      <!-- TAB 2: RECOMMENDATIONS -->
+      <div class="panel" id="tab-recommendations">
+        <div class="intro-banner">
+          <h1>Рекомендации (моды и сборки)</h1>
+          <p>Подборка разрешённых клиентских модов (Fabric / NeoForge) для комфортной игры без нарушения правила 2.1.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">FPS</span>
+            <span class="rule-name">Оптимизация производительности</span>
+          </div>
+          <p class="rule-desc">Рекомендуем установить <strong>Sodium</strong>, <strong>Lithium</strong> и <strong>FerriteCore</strong> — они заметно повышают FPS и убирают микрофризы без изменения ванильной механики.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Визуал</span>
+            <span class="rule-name">Шейдеры и интерфейс</span>
+          </div>
+          <p class="rule-desc"><strong>Iris Shaders</strong> (для красивой картинки), <strong>AppleSkin</strong> (показ насыщения еды) и официальный ресурспак <code>lostik-pack.zip</code> (устанавливается автоматически при входе на сервер).</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Важно</span>
+            <span class="rule-name">Запрещено правилом 2.1</span>
+          </div>
+          <p class="rule-desc">Не устанавливайте X-Ray, радары игроков/пещер на миникарте, Freecam и автокликеры — на сервере работают <strong>Anti-Xray</strong> и <strong>GrimAC</strong> с автобаном.</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: FEATURES -->
+      <div class="panel" id="tab-features">
+        <div class="intro-banner">
+          <h1>Фишки сервера Lostik</h1>
+          <p>Уникальные механики сервера, написанные специально для сообщества.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Вход</span>
+            <span class="rule-name">Авторизация через lostik.net без паролей</span>
+          </div>
+          <p class="rule-desc">При входе вы попадаете в пустотную камеру ожидания и подтверждаете вход одноразовым 6-значным кодом из личных сообщений на lostik.net (сессия по IP держится 14 дней).</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Профиль</span>
+            <span class="rule-name">Профиль Lostik, Друзья, Семья и Личный чат</span>
+          </div>
+          <p class="rule-desc">Нажмите <code>Shift + ПКМ</code> по игроку (или <code>/profile</code>), чтобы открыть стилизованный профиль со светлой/тёмной темой, скопировать ID, перейти на <code>lostik.net</code>, добавить в друзья/семью, перевести валюту или написать в личный чат 1-на-1 внутри игры.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Приваты</span>
+            <span class="rule-name">7 уровней приватных блоков</span>
+          </div>
+          <p class="rule-desc">Превращайте блоки от угля (<code>5×5</code>) до незерита (<code>150×150</code>) командой <code>/privat</code>. Алмазный и незеритовый блоки дают гибкую настройку флагов по ПКМ. Недельный лимит: 150 единиц размера.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Экономика</span>
+            <span class="rule-name">Скупщик с инфляцией, Рынок и Безопасный обмен</span>
+          </div>
+          <p class="rule-desc">Цены у Скупщика (<code>/shop</code>) меняются от спроса и предложения на 270+ товаров. Игроки также торгуют через общий рынок (<code>/market</code>) и защищённый <code>/trade</code>.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Суд</span>
+            <span class="rule-name">Игровой Суд с исками и приговорами</span>
+          </div>
+          <p class="rule-desc">Скрафтите Кафедру Суда, соберите 5 голосов игроков и принимайте заявления (книга с пером, переименованная в <code>Заявление №1</code>). Назначайте адвокатов, прокуроров и свидетелей — в назначенное время всех телепортирует в зал суда.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Зима</span>
+            <span class="rule-name">Новогодний Адвент-календарь (16–31 декабря)</span>
+          </div>
+          <p class="rule-desc">Каждый день открывайте новый подарок командой <code>/calendar</code>: лостики, морозные снежки, сладкие конфеты, леденец с отдачей, супер-эликсир, ёлочные игрушки и подарки под ёлку!</p>
+        </div>
+      </div>
+
+      <!-- TAB 4: COMMANDS -->
+      <div class="panel" id="tab-commands">
+        <div class="intro-banner">
+          <h1>Команды сервера</h1>
+          <p>Полный список доступных команд для игроков.</p>
+        </div>
+
+        <table class="cmd-table">
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Назначение</th>
+              <th>Категория</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/reg &lt;ник в Lostik&gt;</code></td><td>Привязать аккаунт lostik.net и получить 6-значный код в ЛС.</td><td>Авторизация</td></tr>
+            <tr><td><code>/login &lt;код&gt;</code></td><td>Подтвердить 6-значный код и выйти из камеры на сервер.</td><td>Авторизация</td></tr>
+            <tr><td><code>/login sendcode</code></td><td>Отправить новый код повторно (кулдаун 60 сек.).</td><td>Авторизация</td></tr>
+            <tr><td><code>/logout</code></td><td>Отвязать текущий аккаунт Lostik и вернуться в камеру.</td><td>Авторизация</td></tr>
+            <tr><td><code>/profile [ник]</code></td><td>Открыть профиль Lostik (или <code>Shift + ПКМ</code> по игроку).</td><td>Социум</td></tr>
+            <tr><td><code>/friend &lt;add|accept|remove|list&gt;</code></td><td>Добавить, принять, удалить или посмотреть список друзей.</td><td>Социум</td></tr>
+            <tr><td><code>/family &lt;create|invite|accept|leave|info&gt;</code></td><td>Создать семью, пригласить игроков или выйти из семьи.</td><td>Социум</td></tr>
+            <tr><td><code>/pm &lt;ник&gt; [текст]</code></td><td>Личный чат 1-на-1 (сохраняет последние 20 сообщений).</td><td>Социум</td></tr>
+            <tr><td><code>/privat [list|info]</code></td><td>Превратить блок в руке в приватный или посмотреть свои приваты.</td><td>Приваты</td></tr>
+            <tr><td><code>/bal [ник]</code> / <code>/pay &lt;ник&gt; &lt;сумма&gt;</code></td><td>Проверить баланс лостиков или перевести игроку.</td><td>Экономика</td></tr>
+            <tr><td><code>/shop</code></td><td>Открыть Скупщика с динамическими ценами и инфляцией.</td><td>Экономика</td></tr>
+            <tr><td><code>/market [sell &lt;цена&gt;]</code></td><td>Открыть Рынок игроков или выставить предмет из руки.</td><td>Экономика</td></tr>
+            <tr><td><code>/trade &lt;ник|accept&gt;</code></td><td>Предложить или принять безопасный обмен 1-на-1.</td><td>Экономика</td></tr>
+            <tr><td><code>/court &lt;list|info|schedule|invite|offer|accept|spectate|verdict&gt;</code></td><td>Игровой Суд: дела, роли сторон, заседание и приговоры.</td><td>Суд</td></tr>
+            <tr><td><code>/debt [pay &lt;сумма&gt;]</code></td><td>Посмотреть или погасить судебные долги.</td><td>Суд</td></tr>
+            <tr><td><code>/calendar</code></td><td>Открыть Новогодний Адвент-календарь (16–31 декабря).</td><td>Событие</td></tr>
+            <tr><td><code>/helpop &lt;сообщение&gt;</code></td><td>Отправить запрос о помощи онлайн-администрации.</td><td>Помощь</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>Дисклеймер:</strong> Данный игровой сервер и этот сайт <strong>не являются официальным проектом или реальным портом от администрации lostik.net</strong>, а созданы исключительно как фанатский проект от пользователей сообщества.</div>
+    <div>По вопросам работы сервера и спорным ситуациям обращайтесь к администрации сервера или в игровой Суд.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
