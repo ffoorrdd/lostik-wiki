@@ -340,29 +340,47 @@
       <!-- TAB 2: RECOMMENDATIONS -->
       <div class="panel" id="tab-recommendations">
         <div class="intro-banner">
-          <h1>Рекомендации (моды и сборки)</h1>
-          <p>Подборка разрешённых клиентских модов (Fabric / NeoForge) для комфортной игры без нарушения правила 2.1.</p>
+          <h1>Рекомендации (ядро Fabric)</h1>
+          <p>Для игры рекомендуется использовать клиент на ядре <strong>Fabric</strong>. Список будет пополняться, а в ближайшее время будет собрана готовая чистая сборка.</p>
         </div>
         <div class="rule-card">
           <div class="rule-head">
             <span class="rule-num">FPS</span>
-            <span class="rule-name">Оптимизация производительности</span>
+            <span class="rule-name">Оптимизация производительности (Fabric)</span>
           </div>
-          <p class="rule-desc">Рекомендуем установить <strong>Sodium</strong>, <strong>Lithium</strong> и <strong>FerriteCore</strong> — они заметно повышают FPS и убирают микрофризы без изменения ванильной механики.</p>
+          <p class="rule-desc">Базовые моды для высокого FPS и стабильности без изменения механик игры (требуется <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a>):</p>
+          <ul class="rule-examples">
+            <li><a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener">Sodium</a> — главный мод на оптимизацию рендера и FPS.</li>
+            <li><a href="https://modrinth.com/mod/lithium" target="_blank" rel="noopener">Lithium</a> — ускорение физики и логики игры.</li>
+            <li><a href="https://modrinth.com/mod/ferrite-core" target="_blank" rel="noopener">FerriteCore</a> — снижение потребления оперативной памяти.</li>
+            <li><a href="https://modrinth.com/mod/modmenu" target="_blank" rel="noopener">Mod Menu</a> — удобное меню настроек всех установленных модов.</li>
+          </ul>
         </div>
         <div class="rule-card">
           <div class="rule-head">
             <span class="rule-num">Визуал</span>
             <span class="rule-name">Шейдеры и интерфейс</span>
           </div>
-          <p class="rule-desc"><strong>Iris Shaders</strong> (для красивой картинки), <strong>AppleSkin</strong> (показ насыщения еды) и официальный ресурспак <code>lostik-pack.zip</code> (устанавливается автоматически при входе на сервер).</p>
+          <p class="rule-desc">Разрешены <strong>любые шейдеры</strong> и любые моды, меняющие <strong>только интерфейс или визуал</strong>:</p>
+          <ul class="rule-examples">
+            <li><a href="https://modrinth.com/mod/iris" target="_blank" rel="noopener">Iris Shaders</a> — загрузчик шейдеров, совместимый с Sodium.</li>
+            <li><strong>Готовые шейдеры:</strong> <a href="https://modrinth.com/shader/complementary-reimagined" target="_blank" rel="noopener">Complementary Reimagined</a>, <a href="https://modrinth.com/shader/bsl-shaders" target="_blank" rel="noopener">BSL Shaders</a>, <a href="https://modrinth.com/shader/makeup-ultra-fast-shaders" target="_blank" rel="noopener">MakeUp - Ultra Fast</a>.</li>
+            <li><strong>Удобный интерфейс:</strong> <a href="https://modrinth.com/mod/appleskin" target="_blank" rel="noopener">AppleSkin</a> (сытость еды), <a href="https://modrinth.com/mod/jei" target="_blank" rel="noopener">JEI</a> или <a href="https://modrinth.com/mod/emi" target="_blank" rel="noopener">EMI</a> (просмотр крафтов).</li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">
+            <span class="rule-num">Звук</span>
+            <span class="rule-name">Голосовой чат (Fabric)</span>
+          </div>
+          <p class="rule-desc">Для общения в игре рекомендуется <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener">Simple Voice Chat</a> (версия для Fabric на клиент; на сервере подключается после открытия UDP-порта).</p>
         </div>
         <div class="rule-card">
           <div class="rule-head">
             <span class="rule-num">Важно</span>
             <span class="rule-name">Запрещено правилом 2.1</span>
           </div>
-          <p class="rule-desc">Не устанавливайте X-Ray, радары игроков/пещер на миникарте, Freecam и автокликеры — на сервере работают <strong>Anti-Xray</strong> и <strong>GrimAC</strong> с автобаном.</p>
+          <p class="rule-desc">Запрещены X-Ray, радары игроков/пещер на миникарте, Freecam и автокликеры — на сервере работают <strong>Anti-Xray</strong> и <strong>GrimAC</strong> с автобаном.</p>
         </div>
       </div>
 
@@ -457,7 +475,7 @@
 
   <footer class="footer">
     <div><strong>Дисклеймер:</strong> Данный игровой сервер и этот сайт <strong>не являются официальным проектом или реальным портом от администрации lostik.net</strong>, а созданы исключительно как фанатский проект от пользователей сообщества.</div>
-    <div>По вопросам работы сервера и спорным ситуациям обращайтесь к администрации сервера или в игровой Суд.</div>
+    <div>Предложить идею, сообщить об ошибке или обратиться по вопросам сервера можно в личные сообщения на <a href="https://lostik.net/u/iura" target="_blank" rel="noopener"><strong>@iura</strong></a> в lostik.net (или через игровой Суд).</div>
   </footer>
 
   <script src="app.js"></script>
